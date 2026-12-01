@@ -1,6 +1,6 @@
-# Amaan Security Library (SecurityLib)
+# Amaan Cryptography Library (CryptoLib)
 
-Amaan (أمان, "safety") is a self-contained C++ cryptography library. It covers AES encryption, RSA encryption and signatures, SHA-3 hashing, a Fortuna random generator, digital certificates with trust chains, and an encrypted key store protected by one or more passwords. Everything lives in the `Amaan` namespace and builds as a static library (`SecurityLib.lib`) with no third-party dependencies.
+Amaan (أمان, "safety") is a self-contained C++ cryptography library. It covers AES encryption, RSA encryption and signatures, SHA-3 hashing, a Fortuna random generator, digital certificates with trust chains, and an encrypted key store protected by one or more passwords. Everything lives in the `Amaan` namespace and builds as a static library (`CryptoLib.lib`) with no third-party dependencies.
 
 ## Documentation
 
@@ -43,7 +43,7 @@ void EncryptFile(FortunaPRNG& rng)          // rng must already be seeded (see h
 ```
 Security/
 ├── Security.sln            Visual Studio solution
-├── SecurityLib/            the library (this documentation)
+├── CryptoLib/              the library (this documentation)
 │   └── Storage/            keys, certificates and the secure store
 ├── Security/               console test harness (Tests.exe)
 └── docs/                   you are here

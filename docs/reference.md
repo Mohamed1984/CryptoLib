@@ -2,7 +2,7 @@
 
 [Docs home](README.md) · [Overview](overview.md) · [Comparison](comparison.md) · [How-to guide](how-to.md) · **Reference**
 
-This reference lists every public type in `SecurityLib`, grouped by layer. For task-oriented examples, see the [How-to guide](how-to.md).
+This reference lists every public type in `CryptoLib`, grouped by layer. For task-oriented examples, see the [How-to guide](how-to.md).
 
 **Contents**
 
@@ -21,7 +21,7 @@ This reference lists every public type in `SecurityLib`, grouped by layer. For t
 ## Conventions
 
 * **Namespace:** everything is in `namespace Amaan`.
-* **Headers:** one header per class in `SecurityLib/`. Keys, certificates and the store are in `SecurityLib/Storage/`.
+* **Headers:** one header per class in `CryptoLib/`. Keys, certificates and the store are in `CryptoLib/Storage/`.
 * **Strings:** `std::string` values (titles, descriptions, passwords) are treated as UTF-8 byte sequences.
 * **Big integers in keys:** `std::vector<uint32_t>` holding 32-bit words, **least significant word first**.
 * **Ownership:** methods that return `AES&`, `StreamConverter&` or `VerifierBase&` allocate a new object that the caller must `delete`. They are marked **(caller owns)** below.

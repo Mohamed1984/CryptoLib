@@ -69,7 +69,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <IncludePath>$(SolutionDir)SecurityLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)CryptoLib;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <CodeAnalysisRuleSet>D:\Microsoft Visual Studio 14.0\Team Tools\Static Analysis Tools\Rule Sets\NativeRecommendedRules.ruleset</CodeAnalysisRuleSet>
@@ -217,7 +217,7 @@
     <Image Include="locked.ico" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\SecurityLib\SecurityLib.vcxproj">
+    <ProjectReference Include="..\CryptoLib\CryptoLib.vcxproj">
       <Project>{380ab395-9644-4dc5-a525-2fe04f16d338}</Project>
     </ProjectReference>
   </ItemGroup>

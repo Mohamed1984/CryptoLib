@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <ProjectGuid>{380AB395-9644-4DC5-A525-2FE04F16D338}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
-    <RootNamespace>SecurityLib</RootNamespace>
+    <RootNamespace>CryptoLib</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />

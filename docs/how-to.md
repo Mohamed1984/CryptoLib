@@ -35,10 +35,10 @@ and an already-seeded `FortunaPRNG rng` (see §2).
 
 ## 1. Add the library to your project
 
-1. Open `Security.sln` in Visual Studio and build the **SecurityLib** project for your platform (Win32 or x64) and configuration. The output is `SecurityLib.lib` in `Debug\`, `Release\`, `x64\Debug\` or `x64\Release\` under the solution folder.
+1. Open `Security.sln` in Visual Studio and build the **CryptoLib** project for your platform (Win32 or x64) and configuration. The output is `CryptoLib.lib` in `Debug\`, `Release\`, `x64\Debug\` or `x64\Release\` under the solution folder.
 2. In your own project:
-   * add the `SecurityLib` folder to **C/C++ → Additional Include Directories**;
-   * add `SecurityLib.lib` to **Linker → Input → Additional Dependencies**, or add a project reference to `SecurityLib` if it is in the same solution;
+   * add the `CryptoLib` folder to **C/C++ → Additional Include Directories**;
+   * add `CryptoLib.lib` to **Linker → Input → Additional Dependencies**, or add a project reference to `CryptoLib` if it is in the same solution;
    * use the same platform, configuration and runtime library (`/MD` or `/MT`) as the library.
 3. Include the headers you need. Storage classes live in the `Storage` sub-folder:
 

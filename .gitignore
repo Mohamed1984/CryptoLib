@@ -6,8 +6,8 @@ x64\
 .vs\
 Security\Debug\
 Security\x64\
-SecurityLib\Debug\
-SecurityLib\x64\
+CryptoLib\Debug\
+CryptoLib\x64\
 /.vs/Security
 /Debug
 /ExportOwnerCert
@@ -15,6 +15,6 @@ SecurityLib\x64\
 /SaveToUTF8
 /Security/Debug
 /Security/x64/Debug
-/SecurityLib/Debug
-/SecurityLib/x64/Debug
+/CryptoLib/Debug
+/CryptoLib/x64/Debug
 /x64/Debug

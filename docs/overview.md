@@ -129,7 +129,7 @@ Most applications only touch the top two layers. The lower layers are public too
 ## Platform and build
 
 * **Compiler:** Microsoft Visual C++ (toolsets v142/v145), Win32 and x64, Unicode character set.
-* **Output:** static library `SecurityLib.lib`.
+* **Output:** static library `CryptoLib.lib`.
 * **Language standard:** C++14 or C++17. Under C++20, `u8"…"` literals become `char8_t` and the library sources no longer compile unless you add `/Zc:char8_t-`.
 * **Portability:** the code relies on MSVC-specific behaviour, for example `gmtime_s` and a 2-byte `wchar_t` in password hashing. Treat it as Windows-only.
 * **Byte order:** binary serialization uses the machine's native (little-endian) byte order.
