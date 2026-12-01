@@ -1,0 +1,133 @@
+#include "stdafx.h"
+#include "CopyKey.h"
+
+#include <ModInteger.h>
+
+#include <IntTools.h>
+
+#include <fstream>
+
+#include <iomanip>
+using namespace Amaan;
+using namespace std;
+
+#define BIT_SIZE 2048
+
+typedef LongInteger<BIT_SIZE> LInt;
+typedef ModInteger<BIT_SIZE> MInt;
+
+CopyKey::CopyKey()
+{
+}
+
+
+CopyKey::~CopyKey()
+{
+}
+
+bool CopyKey::Test()
+{
+	LInt p = LInt::FromHexString("0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C50BEAB50531D30F7D8A889D6E628A4EF77695F312B63EA66AA396A4C68CFA78F08AFECC53B5FC38B206F1D6D996B47C90F3813BD392063D5862571AFBD1020064EC029A2F1609892E4275CC261F1AB4BB6ABF4E9EDB948B29E8BB86894D5856B0A23E03B352380F39B7860709245520DE588CEA45CFFECD6920282CEBC16ACD");
+
+	LInt q = LInt::FromHexString("0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E06A118AA38475EB33AEFC03F688C1E4CFA65CA45100EABE75BF859E4D5197D6C22868400BE71A7D4F4439BDB4E3FD78E5185C74A96EC6E2F18169093A35A84182951BFC5A4A2CD3F6356F18680688605AF8A03EA31F45169DFDBADA25481D91812F165D9576C6CBBD5F393CCD292B28D3D570340D992629E3528783A983E44D");
+
+	LInt e = LInt::FromHexString("3");//LInt::FromHexString("90A54CFA307F4ABB573C165F7B11F9E32A92CFE52D1C91C39F0B1E6C20B3A8314CF2D6BA19D0DD8C824D08138ED1382DEE8B70CA9A50FBF0CC474B9C6455AD500459655253F906AB4AA882014AD6D75E7A126CBC9CAD7409A7E8B7D2CE1D8D9C10432B129AA60405D2151281C78105BEFE8EC00432804C71571893422FAD08367AEBABE0B4EDC5B5CA7DABCDE48CC992238FEA2B9C8B7A2A61352C3C203C2D57CFB6C4986DC5F2E5529DD9F47436B26A8AF95093F83B3D40DCACD69C30C6475E90B3551AFB0D6B2321CB2A70919A966BAF0E696164FEE6FAE63D8D7711AA789DA2C0A3DD0D0E06A4311158D45832D24032ABECAFA466BD3336028A4D4BEB736F");
+
+	LInt n = p*q;
+
+	LInt one = 1;
+
+
+	LInt phi;
+
+	LInt t1 = p - one;
+
+	LInt t2 = q - one;
+
+	phi = t2*t1;
+
+	MInt emod = MInt(n, e);
+	MInt dmod = MInt(n, one);
+
+	dmod = IntTools<BIT_SIZE>::GetInverse(emod);
+
+	LInt d = dmod;
+
+	MInt DPmod(t1, d);
+
+	LInt DP = DPmod;
+
+	MInt DQmod(t2, d);
+
+	LInt DQ = DQmod;
+
+	MInt qmodp(p, q);
+
+	MInt InverseQmod(p, one);
+
+	InverseQmod = IntTools<BIT_SIZE>::GetInverse(qmodp);
+
+
+	auto rr = qmodp*InverseQmod;
+
+	LInt InverseQ = InverseQmod;
+
+	ofstream file("I://certificates//out1.txt");
+
+
+	bool endian = true;
+
+	uint8_t buffer[BIT_SIZE / 8];
+	p.ToByteArray(buffer, endian);
+
+	file << "byte[] p={";
+	writeArray(file, buffer, BIT_SIZE / 8);
+
+	q.ToByteArray(buffer, endian);
+	file << "byte[] q={";
+	writeArray(file, buffer, BIT_SIZE / 8);
+
+	n.ToByteArray(buffer, endian);
+	file << "byte[] n={";
+	writeArray(file, buffer, BIT_SIZE / 8);
+
+
+	e.ToByteArray(buffer, endian);
+	file << "byte[] e={";
+	writeArray(file, buffer, BIT_SIZE / 8);
+
+	
+	d.ToByteArray(buffer, endian);
+	file << "byte[] d={";
+	writeArray(file, buffer, BIT_SIZE / 8);
+
+
+	DP.ToByteArray(buffer, endian);
+	file << "byte[] DP={";
+	writeArray(file, buffer, BIT_SIZE / 8);
+
+	DQ.ToByteArray(buffer, endian);
+	file << "byte[] DQ={";
+	writeArray(file, buffer, BIT_SIZE / 8);
+
+	InverseQ.ToByteArray(buffer, endian);
+	file << "byte[] InverseQ={";
+	writeArray(file, buffer, BIT_SIZE / 8);
+
+	return false;
+}
+
+void CopyKey::writeArray(std::ofstream & out, uint8_t buffer[], int size)
+{
+	for (int i =0;i<BIT_SIZE/8;i++)
+	{
+		out << "0x" << hex << (int)buffer[i];
+
+		if (i != BIT_SIZE / 8 - 1)
+			out << ",";
+
+		if (i % 30 == 0)
+			out << endl;
+	}
+	out << endl << "};"<<endl;
+}

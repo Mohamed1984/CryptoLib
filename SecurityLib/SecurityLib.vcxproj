@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{380AB395-9644-4DC5-A525-2FE04F16D338}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>SecurityLib</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DebugInformationFormat>None</DebugInformationFormat>
+      <DisableLanguageExtensions>true</DisableLanguageExtensions>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <OpenMPSupport>false</OpenMPSupport>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <EnforceTypeConversionRules>true</EnforceTypeConversionRules>
+      <CompileAsManaged>false</CompileAsManaged>
+      <CompileAsWinRT>false</CompileAsWinRT>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <Lib>
+      <Verbose>false</Verbose>
+      <SubSystem>Windows</SubSystem>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AES.h" />
+    <ClInclude Include="AESCipherConverter.h" />
+    <ClInclude Include="AESConverter.h" />
+    <ClInclude Include="AESDecipherConverter.h" />
+    <ClInclude Include="AESOutputFilter.h" />
+    <ClInclude Include="AES_128.h" />
+    <ClInclude Include="AES_256.h" />
+    <ClInclude Include="basic.h" />
+    <ClInclude Include="CombinationGenerator.h" />
+    <ClInclude Include="PasswordOrganizer.h" />
+    <ClInclude Include="PermutationGenerator.h" />
+    <ClInclude Include="SecuritySystem.h" />
+    <ClInclude Include="Storage\AsymmetricKey.h" />
+    <ClInclude Include="BlockCipher.h" />
+    <ClInclude Include="Storage\Certificate.h" />
+    <ClInclude Include="DynamicMemoryStream.h" />
+    <ClInclude Include="MemoryStream.h" />
+    <ClInclude Include="RSADecryptionConverter.h" />
+    <ClInclude Include="RSAEncryptionConverter.h" />
+    <ClInclude Include="RSAConverter.h" />
+    <ClInclude Include="FileInputStream.h" />
+    <ClInclude Include="FileOutputStream.h" />
+    <ClInclude Include="FortunaPRNG.h" />
+    <ClInclude Include="HashGenerator.h" />
+    <ClInclude Include="AESInputFilter.h" />
+    <ClInclude Include="InputStream.h" />
+    <ClInclude Include="IntTools.h" />
+    <ClInclude Include="KeyPairGenerator.h" />
+    <ClInclude Include="LongInteger.h" />
+    <ClInclude Include="ModInteger.h" />
+    <ClInclude Include="OutputStream.h" />
+    <ClInclude Include="PrimeGenerator.h" />
+    <ClInclude Include="RNG.h" />
+    <ClInclude Include="RSA.h" />
+    <ClInclude Include="Storage\SecureStore.h" />
+    <ClInclude Include="SHA1_160.h" />
+    <ClInclude Include="SHA3.h" />
+    <ClInclude Include="SHA3_256.h" />
+    <ClInclude Include="SHA3_512.h" />
+    <ClInclude Include="Signer.h" />
+    <ClInclude Include="SimplePRNG.h" />
+    <ClInclude Include="Stream.h" />
+    <ClInclude Include="StreamConverter.h" />
+    <ClInclude Include="Storage\SymmetricKey.h" />
+    <ClInclude Include="Tools.h" />
+    <ClInclude Include="VarietyGenerator.h" />
+    <ClInclude Include="Verifier.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AES.cpp" />
+    <ClCompile Include="AESCipherConverter.cpp" />
+    <ClCompile Include="AESConverter.cpp" />
+    <ClCompile Include="AESDecipherConverter.cpp" />
+    <ClCompile Include="AESOutputFilter.cpp" />
+    <ClCompile Include="AES_128.cpp" />
+    <ClCompile Include="AES_256.cpp" />
+    <ClCompile Include="basic.cpp" />
+    <ClCompile Include="CombinationGenerator.cpp" />
+    <ClCompile Include="PasswordOrganizer.cpp" />
+    <ClCompile Include="PermutationGenerator.cpp" />
+    <ClCompile Include="SecuritySystem.cpp" />
+    <ClCompile Include="Storage\AsymmetricKey.cpp" />
+    <ClCompile Include="BlockCipher.cpp" />
+    <ClCompile Include="Storage\Certificate.cpp" />
+    <ClCompile Include="DynamicMemoryStream.cpp" />
+    <ClCompile Include="FileInputStream.cpp" />
+    <ClCompile Include="FileOutputStream.cpp" />
+    <ClCompile Include="FortunaPRNG.cpp" />
+    <ClCompile Include="HashGenerator.cpp" />
+    <ClCompile Include="AESInputFilter.cpp" />
+    <ClCompile Include="InputStream.cpp" />
+    <ClCompile Include="MemoryStream.cpp" />
+    <ClCompile Include="OutputStream.cpp" />
+    <ClCompile Include="RNG.cpp" />
+    <ClCompile Include="RSADecryptionConverter.cpp" />
+    <ClCompile Include="Storage\SecureStore.cpp" />
+    <ClCompile Include="SHA1_160.cpp" />
+    <ClCompile Include="SHA3.cpp" />
+    <ClCompile Include="SHA3_256.cpp" />
+    <ClCompile Include="SHA3_512.cpp" />
+    <ClCompile Include="SimplePRNG.cpp" />
+    <ClCompile Include="Stream.cpp" />
+    <ClCompile Include="StreamConverter.cpp" />
+    <ClCompile Include="Storage\SymmetricKey.cpp" />
+    <ClCompile Include="Tools.cpp" />
+    <ClCompile Include="VarietyGenerator.cpp" />
+    <ClCompile Include="Verifier.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
